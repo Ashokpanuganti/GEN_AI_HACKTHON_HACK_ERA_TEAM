@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Planner Prototype</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: auto;
+        }
+        input, select, button {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            width: 100%;
+        }
+        .itinerary {
+            background: white;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        a {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AI Trip Planner Prototype</h1>
+    </header>
+    <main>
+        <h2>Step 1: Enter Your Preferences</h2>
+        <label for="interest">Your Interest:</label>
+        <select id="interest">
+            <option value="Adventure">Adventure</option>
+            <option value="Relaxation">Relaxation</option>
+            <option value="Culture">Culture</option>
+            <option value="Nature">Nature</option>
+        </select>
+
+        <label for="budget">Budget (in $):</label>
+        <input type="number" id="budget" placeholder="Enter your budget">
+
+        <button onclick="generateTrip()">Generate Trip</button>
+
+        <div class="itinerary" id="itinerary" style="display:none;">
+            <h2>Your Suggested Trip</h2>
+            <p id="destination"></p>
+            <p id="plan"></p>
+            <p>Sample Bookings:</p>
+            <ul>
+                <li><a href="#" target="_blank">Hotel Booking</a></li>
+                <li><a href="#" target="_blank">Flight Booking</a></li>
+                <li><a href="#" target="_blank">Activities Booking</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+        const destinations = {
+            Adventure: ["Bali, Indonesia", "Queenstown, New Zealand", "Swiss Alps, Switzerland"],
+            Relaxation: ["Maldives", "Bora Bora", "Phuket, Thailand"],
+            Culture: ["Kyoto, Japan", "Rome, Italy", "Istanbul, Turkey"],
+            Nature: ["Amazon Rainforest", "Yellowstone, USA", "Banff, Canada"]
+        };
+
+        const itineraries = {
+            Adventure: "Day 1: Hiking and adventure sports. Day 2: Explore local mountains. Day 3: River rafting.",
+            Relaxation: "Day 1: Beach day and spa. Day 2: Sunset cruise. Day 3: Relax at resort.",
+            Culture: "Day 1: Visit historical sites. Day 2: Museum tours. Day 3: Local cultural experience.",
+            Nature: "Day 1: National park exploration. Day 2: Nature walk and photography. Day 3: Wildlife safari."
+        };
+
+        function generateTrip() {
+            const interest = document.getElementById("interest").value;
+            const budget = document.getElementById("budget").value;
+
+            if (!budget || budget <= 0) {
+                alert("Please enter a valid budget!");
+                return;
+            }
+
+            // Randomly pick a destination based on interest
+            const options = destinations[interest];
+            const destination = options[Math.floor(Math.random() * options.length)];
+
+            // Show itinerary
+            document.getElementById("destination").innerText = `Destination: ${destination}`;
+            document.getElementById("plan").innerText = `Itinerary: ${itineraries[interest]}`;
+            document.getElementById("itinerary").style.display = "block";
+        }
+    </script>
+</body>
+</html>
